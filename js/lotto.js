@@ -1,8 +1,8 @@
 // 로터리 추첨기: 유리 구 안에서 공이 튀고, 튀어나옴
 //  - mode 'single' : 경품용. 번호 공 → play([n, ...]) 로 1~2개 꺼냄
 //  - mode 'entry'  : 조 배정용. 조 공(1조~7조) → show(t) 로 꺼내 보여 주고, sync(bag) 로 공 자리 맞춤
-import { THREE, baseScene, goldMat, ballTex, labelOf, anim, ease, wait, rnd, toScreen } from './stage.js?v=2';
-import { snd } from './sound.js?v=2';
+import { THREE, baseScene, goldMat, ballTex, labelOf, anim, ease, wait, rnd, toScreen } from './stage.js?v=3';
+import { snd } from './sound.js?v=3';
 
 const R = 2.05;
 export const TEAM_COLORS = ['#e8402a', '#2f6bff', '#1fae5b', '#ff8a00', '#9b5cff', '#ff5fa8', '#00c2c7', '#d9a93f', '#7b8796', '#7b5230', '#8fd14f', '#3a3f4a'];

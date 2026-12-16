@@ -1,6 +1,6 @@
 // 경품: 인형 뽑기 기계 — 집게가 번호 캡슐을 집어 올려 배출구로
-import { THREE, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, ease, wait, rnd, shuffle, FONT, SERIF } from './stage.js?v=2';
-import { snd } from './sound.js?v=2';
+import { THREE, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, ease, wait, rnd, shuffle, FONT, SERIF } from './stage.js?v=3';
+import { snd } from './sound.js?v=3';
 
 const BW = 5.6, BD = 3.6;           // 안쪽 바닥 크기 (x, z)
 const FLOOR = 1.4, TOPY = 6.4;      // 바닥 높이, 천장 높이

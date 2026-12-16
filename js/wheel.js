@@ -1,6 +1,6 @@
 // 경품: 세워진 대형 행운의 바퀴 (금빛 테두리, 전구, 핀, 딸깍이)
-import { THREE, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, wait, rnd, FONT, SERIF } from './stage.js?v=2';
-import { snd } from './sound.js?v=2';
+import { THREE, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, wait, rnd, FONT, SERIF } from './stage.js?v=3';
+import { snd } from './sound.js?v=3';
 
 const RAD = 3.3;
 const COLS = [['#0d1b4d', '#f6d47a'], ['#d9a93f', '#0d1b4d'], ['#1d3d9a', '#ffffff'], ['#f5efe0', '#0d1b4d']];

@@ -1,10 +1,10 @@
 // 럭키 드로우: 제목 · 인원 수 · 경품(이름, 당첨 수)만 넣으면 되는 경품 추첨 (팀GT 송년회 추첨에서 떼어 냄)
 // 참가자는 1번 ~ N번 번호. 모든 기록은 이 기기 브라우저에만 저장
-import { setView, shuffle, setLabeler } from './stage.js?v=2';
-import { snd, unlock, soundOn, setSound } from './sound.js?v=2';
-import { call, hideCall, confetti, fireworks } from './fx.js?v=2';
-import { stars_ } from './stars.js?v=2';
-import * as music from './music.js?v=2';
+import { setView, shuffle, setLabeler } from './stage.js?v=3';
+import { snd, unlock, soundOn, setSound } from './sound.js?v=3';
+import { call, hideCall, confetti, fireworks } from './fx.js?v=3';
+import { stars_ } from './stars.js?v=3';
+import * as music from './music.js?v=3';
 
 // 발표 자료 안에 넣을 때: ?k=이름 → 기록을 따로 저장, ?title=처음 제목
 const Q = new URLSearchParams(location.search);
@@ -104,7 +104,7 @@ addEventListener('keydown', (e) => {
 const totalSlots = () => S.prizes.reduce((a, p) => a + p.w.length, 0);
 const winners = () => new Set(S.prizes.flatMap((p) => p.w).filter(Boolean));
 const prizePool = () => { const w = winners(); return present().filter((n) => !w.has(n)); };
-const WAYS = { wheel: ['./wheel.js?v=2', 'wheelView'], fish: ['./fish.js?v=2', 'fishView'], claw: ['./claw.js?v=2', 'clawView'], lotto: ['./lotto.js?v=2', 'lottoView'] };
+const WAYS = { wheel: ['./wheel.js?v=3', 'wheelView'], fish: ['./fish.js?v=3', 'fishView'], claw: ['./claw.js?v=3', 'clawView'], lotto: ['./lotto.js?v=3', 'lottoView'] };
 async function loadWay() {
   document.querySelectorAll('#pWays button').forEach((b) => b.classList.toggle('on', b.dataset.w === S.way));
   loading(true);
@@ -272,7 +272,14 @@ addEventListener('message', (e) => {
   if (e.data?.deck === 'leave') { music.stop(800); hideCall(); }
   if (e.data?.deck === 'enter') { music.play(); }
 });
-if (EMBED) { document.documentElement.classList.add('embed'); $('#bFull').hidden = true; }
+if (EMBED) {
+  document.documentElement.classList.add('embed'); $('#bFull').hidden = true;
+  // 리모컨(PageUp/PageDown)은 설정 창이 열려 있어도 슬라이드 넘기기
+  addEventListener('keydown', (e) => { if ((e.key === 'PageDown' || e.key === 'PageUp')) { e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ deckKey: e.key }, '*'); } }, true);
+  // 마우스를 움직이면 발표 자료의 이전·다음 막대가 보이게
+  let mvT = 0;
+  addEventListener('pointermove', () => { const t = performance.now(); if (t - mvT > 300) { mvT = t; parent.postMessage({ deckMove: 1 }, '*'); } }, { passive: true });
+}
 window.__app = { S, go, save, prizePool, get game() { return game; } };   // 시험용
 go('home');
 if (!S.setup) openSet();   // 처음 열면 설정부터
