@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b1a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="럭키 드로우">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>럭키 드로우 — 경품 추첨</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas><div id="tags"></div></div>
+
+<header id="bar">
+  <button id="bHome">처음으로</button>
+  <div id="barTitle"></div>
+  <div class="sp"></div>
+  <button id="bMus">음악 켬</button>
+  <button id="bSnd">소리 켬</button>
+  <button id="bFull">전체 화면</button>
+</header>
+
+<!-- 표지: 별 + 제목 -->
+<section id="home" class="screen">
+  <canvas id="stars"></canvas>
+  <div class="homeIn">
+    <div class="crown"><svg viewBox="0 0 64 40"><path d="M4 34 L8 10 L20 22 L32 4 L44 22 L56 10 L60 34 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 37 H58" stroke="currentColor" stroke-width="2.4"/></svg></div>
+    <div class="kick" id="hSub"></div>
+    <h1><span class="y" id="hTitle"></span><span class="fw">Lucky Draw</span></h1>
+    <div class="rule"><i></i><b>✦</b><i></i></div>
+    <div class="homeBtns">
+      <button id="hGo" class="gold">경품 추첨 시작</button>
+      <button id="hSet" class="ghost">설정 (제목 · 인원 · 경품)</button>
+    </div>
+    <div class="homeInfo" id="hInfo"></div>
+  </div>
+</section>
+
+<!-- 경품 추첨 -->
+<section id="prize" class="screen game">
+  <aside id="pPanel">
+    <h3><span>경품</span> <button id="pEdit" class="mini">설정</button></h3>
+    <div id="pLeft" class="pLeft"></div>
+    <ol id="pList"></ol>
+    <div class="pWay">
+      <div class="lbl">한 번에 <span id="pPerNote"></span></div>
+      <div id="pPer"><button data-p="1">1명</button><button data-p="2">2명</button></div>
+      <div class="lbl">추첨 방법</div>
+      <div id="pWays">
+        <button data-w="wheel">룰렛</button><button data-w="fish">낚시</button>
+        <button data-w="claw">인형 뽑기</button><button data-w="lotto">추첨기</button>
+      </div>
+    </div>
+    <button id="pGo" class="gold big">뽑기</button>
+    <button id="pAllBtn" class="ghost">당첨자 전체 보기 <small>(L)</small></button>
+    <button id="pReset" class="ghost">당첨 기록 지우기</button>
+  </aside>
+  <div id="pAll"><div class="paIn"><div class="paKick" id="paKick">LUCKY DRAW</div><h2 class="paTitle">경품 당첨자</h2><div class="rule"><i></i><b>✦</b><i></i></div><div id="paGrid"></div><div class="paFoot">아무 곳이나 누르거나 ESC · L 키로 닫기</div></div></div>
+</section>
+
+<!-- 설정: 제목 · 인원 · 경품 -->
+<dialog id="setDlg">
+  <h3>설정</h3>
+  <div class="sGrid">
+    <label for="sTitle">제목</label><input id="sTitle" maxlength="40" placeholder="예: 2026 송년회">
+    <label for="sSub">작은 글씨<small>없어도 됨</small></label><input id="sSub" maxlength="50" placeholder="예: 12월 27일 · 우리 모임">
+    <label for="sN">참가 인원<small>1번부터 번호로 뽑음</small></label><div class="num"><input id="sN" type="number" min="1" max="300" inputmode="numeric"> 명</div>
+  </div>
+  <div class="sSec"><b>경품</b><small>위에서부터 차례로 뽑습니다 · 당첨 수 = 그 경품 받는 사람 수</small></div>
+  <div id="peRows"></div>
+  <button id="peAdd" class="ghost">+ 경품 추가</button>
+  <div id="peSum"></div>
+  <div class="sReset"><span>새 모임을 시작할 때:</span><button id="sClear" class="ghost">당첨 기록 모두 지우기</button></div>
+  <div class="dlgBtns"><button id="peOk">저장</button><button id="peNo" class="ghost">취소</button></div>
+</dialog>
+
+<dialog id="askDlg"><p id="askMsg"></p><div class="dlgBtns"><button id="askOk">확인</button><button id="askNo" class="ghost">취소</button></div></dialog>
+<div id="call"></div>
+<canvas id="confetti"></canvas>
+<div id="loading">불러오는 중…</div>
+<div id="rotate"><div><svg viewBox="0 0 48 48" width="64" height="64"><rect x="14" y="6" width="20" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 30a14 14 0 0 1-10 10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M27 37l3 3-3 3" fill="none" stroke="currentColor" stroke-width="3"/></svg><p>휴대폰을 <b>가로</b>로 돌려 주세요</p><small>노트북·TV·태블릿용으로 만들었습니다</small></div></div>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

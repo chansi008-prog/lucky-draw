@@ -1,0 +1,17 @@
+{
+  "name": "럭키 드로우 — 경품 추첨",
+  "short_name": "럭키 드로우",
+  "description": "제목·인원·경품만 넣으면 되는 3D 경품 추첨 (룰렛·낚시·인형 뽑기·추첨기)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050b24",
+  "theme_color": "#0b1a4a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

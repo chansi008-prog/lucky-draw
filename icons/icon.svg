@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#1f45b0"/><stop offset=".55" stop-color="#0d1f5c"/><stop offset="1" stop-color="#050b24"/></radialGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".4" stop-color="#f6d47a"/><stop offset=".75" stop-color="#c98f22"/><stop offset="1" stop-color="#f3cf6e"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="34" y="34" width="444" height="444" rx="30" fill="none" stroke="#d9a93f" stroke-width="5" opacity=".8"/>
+  <g fill="#f6d47a" opacity=".85"><circle cx="96" cy="110" r="3"/><circle cx="420" cy="96" r="4"/><circle cx="430" cy="300" r="2.5"/><circle cx="80" cy="330" r="3"/><circle cx="380" cy="420" r="2.5"/><circle cx="130" cy="430" r="2"/></g>
+  <path d="M166 186 L180 112 L222 150 L256 92 L290 150 L332 112 L346 186 Z" fill="url(#gd)" stroke="#8a5a10" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="164" y="190" width="184" height="16" rx="5" fill="url(#gd)"/>
+  <circle cx="256" cy="92" r="9" fill="#fff6d6"/><circle cx="180" cy="112" r="7" fill="#fff6d6"/><circle cx="332" cy="112" r="7" fill="#fff6d6"/>
+  <text x="256" y="318" text-anchor="middle" font-family="'Bodoni 72', Didot, 'Times New Roman', serif" font-weight="700" font-size="100" fill="url(#gd)" stroke="#6b440c" stroke-width="1.5">LUCKY</text>
+  <text x="256" y="420" text-anchor="middle" font-family="'Bodoni 72', Didot, serif" font-style="italic" font-weight="700" font-size="100" fill="url(#gd)" stroke="#6b440c" stroke-width="1.5">Draw</text>
+</svg>
