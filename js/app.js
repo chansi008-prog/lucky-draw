@@ -1,19 +1,22 @@
 // 럭키 드로우: 제목 · 인원 수 · 경품(이름, 당첨 수)만 넣으면 되는 경품 추첨 (팀GT 송년회 추첨에서 떼어 냄)
 // 참가자는 1번 ~ N번 번호. 모든 기록은 이 기기 브라우저에만 저장
-import { setView, shuffle, setLabeler } from './stage.js?v=1';
-import { snd, unlock, soundOn, setSound } from './sound.js?v=1';
-import { call, hideCall, confetti, fireworks } from './fx.js?v=1';
-import { stars_ } from './stars.js?v=1';
-import * as music from './music.js?v=1';
+import { setView, shuffle, setLabeler } from './stage.js?v=2';
+import { snd, unlock, soundOn, setSound } from './sound.js?v=2';
+import { call, hideCall, confetti, fireworks } from './fx.js?v=2';
+import { stars_ } from './stars.js?v=2';
+import * as music from './music.js?v=2';
 
-const KEY = 'lucky-draw-v1';
+// 발표 자료 안에 넣을 때: ?k=이름 → 기록을 따로 저장, ?title=처음 제목
+const Q = new URLSearchParams(location.search);
+const KEY = 'lucky-draw-v1' + (Q.get('k') ? '-' + Q.get('k').replace(/[^\w-]/g, '') : '');
+const EMBED = window.parent !== window;
 const $ = (s) => document.querySelector(s);
 const MAX_N = 300;
 
 /* ---------------- 저장되는 상태 ---------------- */
 function fresh() {
   return {
-    title: '우리 모임 경품 추첨', sub: '', n: 30, absent: {}, way: 'wheel', sel: 0, per: 1, setup: false,
+    title: Q.get('title') || '우리 모임 경품 추첨', sub: Q.get('sub') || '', n: 30, absent: {}, way: 'wheel', sel: 0, per: 1, setup: false,
     prizes: [{ name: '1등 상품', w: [null] }, { name: '2등 상품', w: [null, null] }, { name: '3등 상품', w: [null, null, null] }],
   };
 }
@@ -87,6 +90,8 @@ wake();
 /* 키보드: ESC 표지 · 스페이스/Enter 뽑기 · L 당첨자 전체 */
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || $('#setDlg').open || $('#askDlg').open) return;
+  // 발표 자료 안: ← → PageUp PageDown 은 슬라이드 넘기기, F 는 전체 화면 (발표 자료가 처리)
+  if (EMBED && (['ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'f', 'F', 'ㄹ'].includes(e.key))) { e.preventDefault(); parent.postMessage({ deckKey: e.key }, '*'); return; }
   const L = e.key === 'l' || e.key === 'L' || e.key === 'ㅣ';
   if (screen === 'prize' && allOn() && (e.key === 'Escape' || L)) { e.preventDefault(); hideAll(); return; }
   if (screen === 'prize' && !busy && L) { e.preventDefault(); hideCall(); showAll(); return; }
@@ -99,7 +104,7 @@ addEventListener('keydown', (e) => {
 const totalSlots = () => S.prizes.reduce((a, p) => a + p.w.length, 0);
 const winners = () => new Set(S.prizes.flatMap((p) => p.w).filter(Boolean));
 const prizePool = () => { const w = winners(); return present().filter((n) => !w.has(n)); };
-const WAYS = { wheel: ['./wheel.js?v=1', 'wheelView'], fish: ['./fish.js?v=1', 'fishView'], claw: ['./claw.js?v=1', 'clawView'], lotto: ['./lotto.js?v=1', 'lottoView'] };
+const WAYS = { wheel: ['./wheel.js?v=2', 'wheelView'], fish: ['./fish.js?v=2', 'fishView'], claw: ['./claw.js?v=2', 'clawView'], lotto: ['./lotto.js?v=2', 'lottoView'] };
 async function loadWay() {
   document.querySelectorAll('#pWays button').forEach((b) => b.classList.toggle('on', b.dataset.w === S.way));
   loading(true);
@@ -261,6 +266,13 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !busy && screen === 'home') location.reload(); });
 }
+// 발표 자료에서 이 페이지를 떠나면 음악 멈춤, 돌아오면 다시
+addEventListener('message', (e) => {
+  if (e.source !== parent) return;
+  if (e.data?.deck === 'leave') { music.stop(800); hideCall(); }
+  if (e.data?.deck === 'enter') { music.play(); }
+});
+if (EMBED) { document.documentElement.classList.add('embed'); $('#bFull').hidden = true; }
 window.__app = { S, go, save, prizePool, get game() { return game; } };   // 시험용
 go('home');
 if (!S.setup) openSet();   // 처음 열면 설정부터
