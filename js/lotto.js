@@ -1,7 +1,7 @@
 // 로터리 추첨기: 유리 구 안에서 공이 튀고, 튀어나옴
 //  - mode 'single' : 경품용. 번호 공 → play([n, ...]) 로 1~2개 꺼냄
 //  - mode 'entry'  : 조 배정용. 조 공(1조~7조) → show(t) 로 꺼내 보여 주고, sync(bag) 로 공 자리 맞춤
-import { THREE, baseScene, goldMat, ballTex, labelOf, anim, ease, wait, rnd, toScreen } from './stage.js?v=4';
+import { THREE, stageFloor, blobShadow, baseScene, goldMat, ballTex, labelOf, anim, ease, wait, rnd, toScreen } from './stage.js?v=4';
 import { snd } from './sound.js?v=4';
 
 const R = 2.05;
@@ -21,12 +21,13 @@ export async function lottoView({ mode = 'single', balls = [], teams = 7, bag = 
   const rim = new THREE.PointLight('#6f8dff', 40, 18); rim.position.set(C.x - 4, 5, -4); scene.add(rim);
 
   // 바닥: 반짝이는 무대 + 금빛 원
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: '#0b1640', metalness: 0.6, roughness: 0.35 }));
-  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const floor = stageFloor(30);
+  scene.add(floor);
   const ringM = goldMat(0.3);
   for (const [rad, w] of [[3.2, 0.06], [3.6, 0.03]]) { const ring = new THREE.Mesh(new THREE.RingGeometry(rad, rad + w, 96), ringM); ring.rotation.x = -Math.PI / 2; ring.position.set(C.x, 0.01, C.z); scene.add(ring); }
 
   // 받침대
+  { const sh = blobShadow(5.4, 5.4, 0.6); sh.position.set(C.x, 0.012, C.z); scene.add(sh); }
   const stand = new THREE.Group(); stand.position.set(C.x, 0, C.z); scene.add(stand);
   const navyM = new THREE.MeshStandardMaterial({ color: '#13286b', metalness: 0.4, roughness: 0.4 });
   const g1 = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.8, 0.35, 48), navyM); g1.position.y = 0.18; stand.add(g1);

@@ -1,5 +1,5 @@
 // 경품: 인형 뽑기 기계 — 집게가 번호 캡슐을 집어 올려 배출구로
-import { THREE, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, ease, wait, rnd, shuffle, FONT, SERIF } from './stage.js?v=4';
+import { THREE, stageFloor, blobShadow, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, ease, wait, rnd, shuffle, FONT, SERIF } from './stage.js?v=4';
 import { snd } from './sound.js?v=4';
 
 const BW = 5.6, BD = 3.6;           // 안쪽 바닥 크기 (x, z)
@@ -16,13 +16,14 @@ export async function clawView({ pool = [] }) {
   const key = new THREE.SpotLight('#fff2d0', 280, 30, 0.6, 0.5); key.position.set(4, 12, 9); key.target.position.set(0, 3, 0); scene.add(key, key.target);
   const inner = new THREE.PointLight('#ffe9b0', 25, 8); inner.position.set(0, TOPY - 0.4, 0.4); scene.add(inner);
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(20, 64), new THREE.MeshStandardMaterial({ color: '#0b1640', metalness: 0.6, roughness: 0.35 }));
-  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const floor = stageFloor(20);
+  scene.add(floor);
   const gm = goldMat(0.25);
   const navy = new THREE.MeshStandardMaterial({ color: '#13286b', metalness: 0.35, roughness: 0.4 });
   const W = BW + 0.5, D = BD + 0.5;
 
   // 아래 몸통
+  { const sh = blobShadow(W * 1.45, D * 1.6, 0.65); sh.position.y = 0.012; scene.add(sh); }
   const body = new THREE.Mesh(new THREE.BoxGeometry(W, FLOOR, D), navy); body.position.y = FLOOR / 2; scene.add(body);
   const front = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.3, FLOOR - 0.3), new THREE.MeshBasicMaterial({ map: plateTex('LUCKY  CATCHER', { w: 1024, h: 200, size: 70, font: SERIF, weight: 700 }), toneMapped: false }));
   front.position.set(0, FLOOR / 2, D / 2 + 0.01); front.scale.x = 0.56; scene.add(front);

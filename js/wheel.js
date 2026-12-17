@@ -1,5 +1,5 @@
 // 경품: 세워진 대형 행운의 바퀴 (금빛 테두리, 전구, 핀, 딸깍이)
-import { THREE, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, wait, rnd, FONT, SERIF } from './stage.js?v=4';
+import { THREE, stageFloor, blobShadow, baseScene, goldMat, canvasTex, plateTex, labelOf, fitFont, anim, wait, rnd, FONT, SERIF } from './stage.js?v=4';
 import { snd } from './sound.js?v=4';
 
 const RAD = 3.3;
@@ -16,12 +16,13 @@ export async function wheelView({ pool = [] }) {
   const back = new THREE.PointLight('#5a7dff', 60, 20); back.position.set(0, 5, -4); scene.add(back);
 
   // 무대 바닥
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(20, 64), new THREE.MeshStandardMaterial({ color: '#0b1640', metalness: 0.6, roughness: 0.35 }));
-  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const floor = stageFloor(20);
+  scene.add(floor);
   const gm = goldMat(0.25);
   const ring = new THREE.Mesh(new THREE.RingGeometry(4.2, 4.3, 96), gm); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.01; scene.add(ring);
 
   const C = new THREE.Vector3(0, 4.0, 0);
+  { const sh = blobShadow(6.4, 4.2, 0.6); sh.position.y = 0.012; scene.add(sh); }
   // 받침
   const navyM = new THREE.MeshStandardMaterial({ color: '#13286b', metalness: 0.4, roughness: 0.4 });
   const base = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.0, 0.4, 48), navyM); base.position.y = 0.2; scene.add(base);
