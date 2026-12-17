@@ -1,10 +1,10 @@
 // 럭키 드로우: 제목 · 인원 수 · 경품(이름, 당첨 수)만 넣으면 되는 경품 추첨 (팀GT 송년회 추첨에서 떼어 냄)
 // 참가자는 1번 ~ N번 번호. 모든 기록은 이 기기 브라우저에만 저장
-import { setView, shuffle, setLabeler } from './stage.js?v=3';
-import { snd, unlock, soundOn, setSound } from './sound.js?v=3';
-import { call, hideCall, confetti, fireworks } from './fx.js?v=3';
-import { stars_ } from './stars.js?v=3';
-import * as music from './music.js?v=3';
+import { setView, shuffle, setLabeler } from './stage.js?v=4';
+import { snd, unlock, soundOn, setSound } from './sound.js?v=4';
+import { call, hideCall, confetti, fireworks } from './fx.js?v=4';
+import { stars_ } from './stars.js?v=4';
+import * as music from './music.js?v=4';
 
 // 발표 자료 안에 넣을 때: ?k=이름 → 기록을 따로 저장, ?title=처음 제목
 const Q = new URLSearchParams(location.search);
@@ -104,14 +104,14 @@ addEventListener('keydown', (e) => {
 const totalSlots = () => S.prizes.reduce((a, p) => a + p.w.length, 0);
 const winners = () => new Set(S.prizes.flatMap((p) => p.w).filter(Boolean));
 const prizePool = () => { const w = winners(); return present().filter((n) => !w.has(n)); };
-const WAYS = { wheel: ['./wheel.js?v=3', 'wheelView'], fish: ['./fish.js?v=3', 'fishView'], claw: ['./claw.js?v=3', 'clawView'], lotto: ['./lotto.js?v=3', 'lottoView'] };
+const WAYS = { wheel: ['./wheel.js?v=4', 'wheelView'], fish: ['./fish.js?v=4', 'fishView'], claw: ['./claw.js?v=4', 'clawView'], lotto: ['./lotto.js?v=4', 'lottoView'], slot: ['./slot.js?v=4', 'slotView'], gift: ['./gift.js?v=4', 'giftView'] };
 async function loadWay() {
   document.querySelectorAll('#pWays button').forEach((b) => b.classList.toggle('on', b.dataset.w === S.way));
   loading(true);
   game?.leave?.(); game = null; setView(null);
   const [file, fn] = WAYS[S.way];
   const mod = await import(file);
-  game = await mod[fn]({ mode: 'single', balls: prizePool(), pool: prizePool() });
+  game = await mod[fn]({ mode: 'single', balls: prizePool(), pool: prizePool(), per: perNow() });
   if (screen !== 'prize') { game.leave?.(); game = null; loading(false); return; }
   setView(game); loading(false);
 }
@@ -121,7 +121,7 @@ document.querySelectorAll('#pWays button').forEach((b) => (b.onclick = async () 
 }));
 // 한 번에 1명 / 2명 (룰렛은 항상 1명)
 const perNow = () => (S.way === 'wheel' ? 1 : S.per);
-document.querySelectorAll('#pPer button').forEach((b) => (b.onclick = () => { if (busy || S.way === 'wheel') return; S.per = +b.dataset.p; save(); drawPrizeList(); }));
+document.querySelectorAll('#pPer button').forEach((b) => (b.onclick = () => { if (busy || S.way === 'wheel') return; S.per = +b.dataset.p; save(); game?.setPer?.(S.per); drawPrizeList(); }));
 function drawPrizeList() {
   const l = $('#pList');
   l.innerHTML = S.prizes.map((p, i) => `<li data-i="${i}" class="${i === S.sel ? 'sel' : ''}${p.w.every(Boolean) ? ' done' : ''}"><div class="pn"><em>${String(i + 1).padStart(2, '0')}</em>${esc(p.name)}</div>${p.w.map((n, k) => `<div class="w${n ? ' on' : ''}" data-k="${k}">${n ? labelHTML(n) : `${k + 1}명째`}</div>`).join('')}</li>`).join('');

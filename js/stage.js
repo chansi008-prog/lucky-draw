@@ -167,3 +167,50 @@ export function dispose(root) {
 export const rnd = (a, b) => a + Math.random() * (b - a);
 export function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 export const pick = (a) => a[Math.random() * a.length | 0];
+
+/* ---------- 무대 바닥: 진홍 카펫 (네이비 하늘과 다른 색) ---------- */
+let floorTexCache = null;
+function floorTex() {
+  if (floorTexCache) return floorTexCache;
+  floorTexCache = canvasTex(2048, 2048, (g, w, h) => {
+    const cx = w / 2, cy = h / 2, R = w / 2;
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+    gr.addColorStop(0, '#9a1d2e'); gr.addColorStop(0.22, '#8a1727'); gr.addColorStop(0.42, '#64101d');
+    gr.addColorStop(0.7, '#2c0810'); gr.addColorStop(1, '#0b0408');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    // 카펫 결 (아주 옅게)
+    for (let i = 0; i < 26000; i++) {
+      const x = Math.random() * w, y = Math.random() * h;
+      g.fillStyle = Math.random() < 0.5 ? 'rgba(255,190,190,.035)' : 'rgba(0,0,0,.05)';
+      g.fillRect(x, y, 2, 2);
+    }
+    // 금실 무늬: 겹 원 + 바깥 점 장식
+    g.strokeStyle = 'rgba(230,180,80,.55)';
+    for (const [r, lw] of [[0.3, 5], [0.315, 2], [0.43, 3]]) { g.lineWidth = lw; g.beginPath(); g.arc(cx, cy, R * r, 0, Math.PI * 2); g.stroke(); }
+    g.fillStyle = 'rgba(240,195,95,.5)';
+    for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2; g.beginPath(); g.arc(cx + Math.cos(a) * R * 0.37, cy + Math.sin(a) * R * 0.37, i % 2 ? 4 : 7, 0, Math.PI * 2); g.fill(); }
+  });
+  floorTexCache.userData.keep = true;
+  return floorTexCache;
+}
+export function stageFloor(R = 20) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ map: floorTex(), color: '#ffffff', metalness: 0.05, roughness: 0.82 }));
+  m.rotation.x = -Math.PI / 2;
+  return m;
+}
+
+/* ---------- 바닥 그림자 (둥글게 번지는 그림자 판) ---------- */
+let shadowTexCache = null;
+export function blobShadow(w, d, opacity = 0.55) {
+  if (!shadowTexCache) {
+    shadowTexCache = canvasTex(128, 128, (g, W, H) => {
+      const gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W / 2);
+      gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.5, 'rgba(0,0,0,.85)'); gr.addColorStop(0.75, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    });
+    shadowTexCache.userData.keep = true;
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTexCache, transparent: true, opacity, depthWrite: false, color: '#000000' }));
+  m.rotation.x = -Math.PI / 2; m.renderOrder = 1;
+  return m;
+}

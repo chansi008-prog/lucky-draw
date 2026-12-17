@@ -1,9 +1,9 @@
 // 인터넷이 끊겨도 돌아가도록 모든 파일을 미리 저장. 고칠 때마다 VERSION과 ?v= 를 함께 올림
-const VERSION = 'ld-v3';
+const VERSION = 'ld-v4';
 const MUSIC = 'ld-music';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'style.css?v=3',
-  'js/app.js?v=3', 'js/stage.js?v=3', 'js/sound.js?v=3', 'js/fx.js?v=3', 'js/stars.js?v=3', 'js/music.js?v=3',
-  'js/wheel.js?v=3', 'js/fish.js?v=3', 'js/claw.js?v=3', 'js/lotto.js?v=3', 'vendor/three.module.js', 'vendor/addons/RoomEnvironment.js'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'style.css?v=4',
+  'js/app.js?v=4', 'js/stage.js?v=4', 'js/sound.js?v=4', 'js/fx.js?v=4', 'js/stars.js?v=4', 'js/music.js?v=4',
+  'js/wheel.js?v=4', 'js/fish.js?v=4', 'js/claw.js?v=4', 'js/lotto.js?v=4', 'js/slot.js?v=4', 'js/gift.js?v=4', 'vendor/three.module.js', 'vendor/addons/RoomEnvironment.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => { if (!r.ok) throw new Error(f); return c.put(f, r); })))));
   self.skipWaiting();
